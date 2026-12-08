@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Eye, Heart, Pulse } from './components/Icons.jsx';
 import './styles/login.css';
 import Loader from './components/Loader.jsx';
+import FlyButton from './components/FlyButton.jsx';
 
 const errorStyle = { background: '#FDEDE6', color: '#C2410C' };
 
@@ -10,6 +11,7 @@ function Signup() {
   const [f, setF] = useState({ name: '', email: '', phone: '', password: '', confirm: '', agree: false });
   const [show, setShow] = useState(false);
   const [msg, setMsg] = useState(null); // { error, text }
+  const [sent, setSent] = useState(0);
 
   const set = (key) => (e) =>
     setF({ ...f, [key]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
@@ -28,6 +30,7 @@ function Signup() {
     e.preventDefault();
     const err = check();
     if (err) { setMsg({ error: true, text: err }); return; }
+    setSent((n) => n + 1);
     setMsg({
       text: `Thank you, ${f.name.trim()}. Patient accounts are not live yet. Please contact the hospital for your reports.`,
     });
@@ -63,7 +66,7 @@ function Signup() {
             I agree to the hospital's terms and privacy policy
           </label>
           {msg && <p className="msg" role="status" style={msg.error ? errorStyle : undefined}>{msg.text}</p>}
-          <button className="btn">Sign Up →</button>
+          <FlyButton label="Sign Up" go={sent} />
           <p style={{ margin: 0, textAlign: 'center', fontSize: 14, color: 'var(--mut)' }}>
             Already have an account? <a href="login.html" style={{ fontWeight: 600 }}>Log in</a>
           </p>

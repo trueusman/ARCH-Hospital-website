@@ -1,3 +1,4 @@
+import AnimatedButton from './AnimatedButton.jsx';
 import { Heart, Shield } from './Icons.jsx';
 
 const trustSvg = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: '#1A3BA8', strokeWidth: 1.8, strokeLinecap: 'round', 'aria-hidden': true };
@@ -12,8 +13,8 @@ export default function Hero() {
           Modern diagnosis and treatment at <strong>affordable rates</strong> — with compassion, dignity and professional excellence.
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          <a href="#book" className="btn b-o">Book an Appointment →</a>
-          <a href="#doctors" className="btn b-w">Find a Consultant</a>
+          <AnimatedButton href="#book">Book an Appointment</AnimatedButton>
+          <a href="#doctors" className="wbtn">Find a Consultant</a>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div className="avs">

@@ -1,6 +1,14 @@
+import { useState } from 'react';
 import { gallery } from '../data.js';
+import ShowMore, { useMobile } from './ShowMore.jsx';
+
+const MOBILE_COUNT = 4;
 
 export default function Facilities() {
+  const mobile = useMobile();
+  const [open, setOpen] = useState(false);
+  const shown = mobile && !open ? gallery.slice(0, MOBILE_COUNT) : gallery;
+
   return (
     <section id="facilities" className="sec">
       <div className="wrap">
@@ -12,13 +20,14 @@ export default function Facilities() {
           <p className="note">Modern &amp;<br />well-equipped</p>
         </div>
         <div className="gal">
-          {gallery.map(([file, title]) => (
+          {shown.map(([file, title]) => (
             <figure className="card" key={file}>
               <div className="fi"><img src={`img/${file}.jpg`} alt={`${title} at ARCH Hospital`} loading="lazy" /></div>
               <figcaption>{title}</figcaption>
             </figure>
           ))}
         </div>
+        {mobile && <ShowMore open={open} total={gallery.length} label="facilities" onToggle={() => setOpen(!open)} sectionId="facilities" />}
       </div>
     </section>
   );

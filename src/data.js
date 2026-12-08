@@ -13,7 +13,10 @@ export const services = [
   ['Ambulance Service', 'On call', 'M3 7h11v10H3ZM14 10h4l3 3v4h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1M8.5 9.5v5M6 12h5'],
 ];
 
-const D = (name, dept, role, quals, when) => ({ name, dept, role, quals, when });
+// D(name, department, role, qualifications, timing, phone)
+// phone is optional: add a doctor's own desk/clinic number as the 6th value, e.g. '+92 21 1234 5678'.
+// Without it, the doctor's Call button uses the hospital number from config.js.
+const D = (name, dept, role, quals, when, phone = '') => ({ name, dept, role, quals, when, phone });
 
 export const docs = [
   D('Prof. Dr. Shah Muhammad Noonari', 'General Surgery', 'Laparoscopic Surgeon & Urologist', 'MBBS, MCPS, FCPS', 'Mon–Fri · 12–2 PM'),

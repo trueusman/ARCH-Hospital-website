@@ -1,12 +1,60 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Pulse } from './Icons.jsx';
+import AnimatedButton from './AnimatedButton.jsx';
 import { PHONE } from '../config.js';
 
 // small line icons for the top bar
 const ico = { width: 14, height: 14, viewBox: '0 0 24 24', fill: 'none', stroke: '#9DB0EA', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
 
+// menu links, and every section the highlight can follow (in page order)
+const LINKS = [['home', 'Home'], ['services', 'Services'], ['about', 'About'], ['doctors', 'Consultants'], ['facilities', 'Facilities'], ['faq', 'FAQ'], ['contact', 'Contact']];
+const SECTIONS = ['home', 'about', 'services', 'doctors', 'facilities', 'book', 'contact', 'faq'];
+
+// which section is on screen right now
+function useActiveSection() {
+  const [active, setActive] = useState('home');
+  useEffect(() => {
+    const check = () => {
+      const line = window.innerHeight * 0.35; // a section counts once its top passes 35% down the screen
+      let cur = 'home', best = -Infinity;
+      for (const id of SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= line && top > best) { best = top; cur = id; }
+      }
+      // at the very bottom, the last section wins
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        const last = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean)
+          .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0];
+        if (last) cur = last.id;
+      }
+      setActive(cur);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, []);
+  return [active, setActive];
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useActiveSection();
+  const navRef = useRef(null);
+  const [pill, setPill] = useState({ left: 0, width: 0, show: false });
+
+  // move the highlight pill under the active link
+  useLayoutEffect(() => {
+    const place = () => {
+      const link = navRef.current?.querySelector(`a[href="#${active}"]`);
+      setPill(link ? { left: link.offsetLeft, width: link.offsetWidth, show: true } : (p) => ({ ...p, show: false }));
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [active]);
 
   return (
     <>
@@ -26,7 +74,7 @@ export default function Header() {
               Plot 61/1, Shahrah-e-Faisal, Karachi
             </a>
             <a href={PHONE ? 'tel:' + PHONE.replace(/\s/g, '') : '#contact'} className="callb">
-              <svg {...ico} stroke="#fff"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
+              <svg {...ico} stroke="currentColor"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
               Call us
             </a>
           </div>
@@ -38,22 +86,30 @@ export default function Header() {
             <span className="m"><Pulse /></span>ARCH <em>Hospital</em>
           </a>
           <nav
+            ref={navRef}
             className={'links' + (open ? ' open' : '')}
             id="links"
             aria-label="Main"
-            onClick={(e) => { if (e.target.tagName === 'A') setOpen(false); }}
+            onClick={(e) => {
+              const a = e.target.closest('a');
+              if (a) { setOpen(false); setActive(a.getAttribute('href').slice(1)); }
+            }}
           >
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#doctors">Consultants</a>
-            <a href="#facilities">Facilities</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
+            <span className="pill" aria-hidden="true" style={{ transform: `translateX(${pill.left}px)`, width: pill.width, opacity: pill.show ? 1 : 0 }} />
+            {LINKS.map(([id, label]) => (
+              <a key={id} href={'#' + id} className={active === id ? 'active' : undefined} aria-current={active === id ? 'location' : undefined}>{label}</a>
+            ))}
           </nav>
           <div className="navr">
-            <a href="login.html" className="login" style={{ fontWeight: 600, color: 'var(--ink)' }}>Log in</a>
-            <a href="#book" className="btn b-o">Book <span>an Appointment</span> →</a>
+            <a href="login.html" className="login user-profile" aria-label="Patient log in">
+              <span className="user-profile-inner">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="m15.626 11.769a6 6 0 1 0 -7.252 0 9.008 9.008 0 0 0 -5.374 8.231 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 9.008 9.008 0 0 0 -5.374-8.231zm-7.626-4.769a4 4 0 1 1 4 4 4 4 0 0 1 -4-4zm10 14h-12a1 1 0 0 1 -1-1 7 7 0 0 1 14 0 1 1 0 0 1 -1 1z" />
+                </svg>
+                Log In
+              </span>
+            </a>
+            <AnimatedButton href="#book" size="sm" className={active === 'book' ? 'here' : ''}>Book<span className="long"> an Appointment</span></AnimatedButton>
             <button
               className="menu"
               aria-label="Open menu"

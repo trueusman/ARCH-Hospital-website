@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { docs, depts } from '../data.js';
 import { Clock } from './Icons.jsx';
+import { needsCall, callLink, PhoneIcon } from '../call.jsx';
 
-const perPage = () => (window.innerWidth <= 460 ? 2 : 4);
+const callLabel = () => 'Call to book';
+
+const perPage = () => (window.innerWidth <= 600 ? 3 : 4);
 
 const DocSvg = () => (
   <svg width="150" height="175" viewBox="0 0 150 180" aria-hidden="true">
@@ -79,6 +82,10 @@ export default function Doctors() {
                 <span className="q">{d.quals}</span>
               </div>
               <div className="when"><Clock />{d.when}</div>
+              {needsCall(d) && <a className="dcall oncall" href={callLink(d)} aria-label={`${callLabel(d)} — ${d.name}`}>
+                <PhoneIcon />
+                {callLabel(d)}
+              </a>}
             </div>
           ))}
         </div>

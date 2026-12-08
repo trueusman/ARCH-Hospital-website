@@ -1,3 +1,4 @@
+import AnimatedButton from './AnimatedButton.jsx';
 import { Pulse } from './Icons.jsx';
 
 export default function Message() {
@@ -23,7 +24,7 @@ export default function Message() {
               </div>
             </div>
           </div>
-          <a href="#contact" className="btn b-b" style={{ width: 'max-content' }}>Doctors: Refer a Patient →</a>
+          <AnimatedButton href="#contact">Doctors: Refer a Patient</AnimatedButton>
         </div>
         <div className="im"><img src="img/waiting-area.jpg" alt="Patient waiting area at ARCH Hospital" loading="lazy" /></div>
       </div>

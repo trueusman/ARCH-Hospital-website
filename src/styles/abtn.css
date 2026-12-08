@@ -1,0 +1,17 @@
+/* Animated "Book an Appointment" style button, shared by every page */
+.abtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:max-content;padding:14px 40px;border:4px solid transparent;border-radius:100px;background:transparent;color:var(--blue);font:600 15px/1.2 Inter,sans-serif;box-shadow:0 0 0 2px var(--blue);cursor:pointer;overflow:hidden;isolation:isolate;white-space:nowrap;transition:all .6s cubic-bezier(.23,1,.32,1)}
+.abtn svg{position:absolute;width:20px;fill:var(--blue);z-index:9;transition:all .8s cubic-bezier(.23,1,.32,1)}
+.abtn .arr-1{right:14px}
+.abtn .arr-2{left:-25%}
+.abtn .circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;background:var(--or);border-radius:50%;opacity:0;z-index:0;transition:all .8s cubic-bezier(.23,1,.32,1)}
+.abtn .text{position:relative;z-index:1;transform:translateX(-12px);transition:all .8s cubic-bezier(.23,1,.32,1)}
+.abtn:hover,.abtn:focus-visible{color:#fff;border-radius:12px;box-shadow:0 0 0 12px transparent}
+.abtn:hover svg,.abtn:focus-visible svg{fill:#fff}
+.abtn:hover .arr-1,.abtn:focus-visible .arr-1{right:-25%}
+.abtn:hover .arr-2,.abtn:focus-visible .arr-2{left:14px}
+.abtn:hover .text,.abtn:focus-visible .text{transform:translateX(12px)}
+.abtn:hover .circle,.abtn:focus-visible .circle{width:max(240px,120%);height:auto;aspect-ratio:1;opacity:1}
+.abtn:active{scale:.95;box-shadow:0 0 0 4px var(--or)}
+.abtn-sm{padding:9px 34px;font-size:14px}
+.abtn-sm svg{width:17px}.abtn-sm .arr-1{right:11px}.abtn-sm:hover .arr-2{left:11px}
+.abtn-lg{width:100%;padding:16px 40px;font-size:16px}

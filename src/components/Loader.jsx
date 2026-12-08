@@ -8,11 +8,18 @@ const PULSE = 'M175 310H250L280 250L315 390L350 215L380 310H465';
 
 const MIN_TIME = 2400; // ms the animation plays at least once
 const MAX_TIME = 7000; // never block the site longer than this
+const SEEN_KEY = 'arch-loader-seen'; // play once per browser tab session
+
+const alreadySeen = () => {
+  try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch { return false; }
+};
 
 export default function Loader() {
-  const [phase, setPhase] = useState('show'); // show → hide (fading) → done
+  const [phase, setPhase] = useState(() => (alreadySeen() ? 'done' : 'show')); // show → hide (fading) → done
 
   useEffect(() => {
+    if (phase === 'done') return undefined;
+    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* private mode: just play every time */ }
     const start = Date.now();
     const root = document.documentElement;
     root.style.overflow = 'hidden';
@@ -36,7 +43,7 @@ export default function Loader() {
       clearTimeout(t1); clearTimeout(t2); clearTimeout(safety);
       root.style.overflow = '';
     };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (phase === 'done') return null;
 

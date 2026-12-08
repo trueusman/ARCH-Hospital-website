@@ -1,3 +1,4 @@
+import AnimatedButton from './AnimatedButton.jsx';
 import { Heart, Eye, Shield } from './Icons.jsx';
 
 const values = [
@@ -18,7 +19,7 @@ export default function About() {
               Advanced healthcare is often available only at a high cost. ARCH Hospital brings <strong>modern diagnostic and
               treatment facilities</strong> to Karachi at <strong>highly affordable rates</strong> — without lowering the standard of care.
             </p>
-            <a href="#services" className="btn b-b" style={{ width: 'max-content' }}>Our Services →</a>
+            <AnimatedButton href="#services">Our Services</AnimatedButton>
           </div>
           <div className="im"><img src="img/reception.jpg" alt="ARCH Hospital reception" loading="lazy" /></div>
         </div>

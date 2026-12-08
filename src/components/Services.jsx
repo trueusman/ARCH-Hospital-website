@@ -1,6 +1,15 @@
+import AnimatedButton from './AnimatedButton.jsx';
+import { useState } from 'react';
 import { services } from '../data.js';
+import ShowMore, { useMobile } from './ShowMore.jsx';
+
+const MOBILE_COUNT = 6;
 
 export default function Services() {
+  const mobile = useMobile();
+  const [open, setOpen] = useState(false);
+  const shown = mobile && !open ? services.slice(0, MOBILE_COUNT) : services;
+
   return (
     <section id="services" className="sec">
       <div className="wrap">
@@ -12,8 +21,8 @@ export default function Services() {
           </div>
           <p className="note">Your Health,<br />Our Priority</p>
         </div>
-        <div className="grid4">
-          {services.map(([name, sub, d]) => (
+        <div className="grid4 svcg">
+          {shown.map(([name, sub, d]) => (
             <a href="#book" className="card svc" key={name}>
               <span className="ic" style={{ width: 52, height: 52 }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A3BA8" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,7 +34,8 @@ export default function Services() {
             </a>
           ))}
         </div>
-        <a href="#book" className="btn b-b" style={{ marginTop: 36 }}>Book a Service →</a>
+        {mobile && <ShowMore open={open} total={services.length} label="services" onToggle={() => setOpen(!open)} sectionId="services" />}
+        <AnimatedButton href="#book" style={{ marginTop: 36 }}>Book a Service</AnimatedButton>
       </div>
     </section>
   );

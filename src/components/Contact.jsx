@@ -1,3 +1,4 @@
+import AnimatedButton from './AnimatedButton.jsx';
 import { PHONE } from '../config.js';
 import { Clock } from './Icons.jsx';
 
@@ -26,13 +27,9 @@ export default function Contact() {
             <span className="ic"><Clock size={20} /></span>
             <div><b>Open</b><div>Urgent care, pharmacy &amp; ambulance: <strong>24 hours, 7 days</strong></div></div>
           </div>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=ARCH+Hospital+Shahrah-e-Faisal+Star+Gate+Karachi"
-            className="btn b-o"
-            style={{ width: 'max-content' }}
-          >
-            Get Directions →
-          </a>
+          <AnimatedButton href="https://www.google.com/maps/search/?api=1&query=ARCH+Hospital+Shahrah-e-Faisal+Star+Gate+Karachi">
+            Get Directions
+          </AnimatedButton>
         </div>
         <div className="map">
           <img src="img/location-map.jpg" alt="Map: ARCH Hospital on Main Shahrah-e-Faisal near Star Gate, beside Moria Khan Goth" loading="lazy" />

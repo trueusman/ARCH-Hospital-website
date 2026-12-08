@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { docs, depts } from '../data.js';
 import { WHATSAPP } from '../config.js';
+import { needsCall, callLink, PhoneIcon } from '../call.jsx';
+import AnimatedButton from './AnimatedButton.jsx';
+
 
 const today = () => {
   const t = new Date();
@@ -16,6 +19,8 @@ export default function Booking() {
   const [doc, setDoc] = useState(docOption(docsIn(depts[0])[0]));
   const [date, setDate] = useState('');
   const [msg, setMsg] = useState(null); // { error, content }
+  const chosen = docsIn(dept).find((d) => docOption(d) === doc);
+  const onCall = chosen && needsCall(chosen);
 
   const changeDept = (value) => {
     setDept(value);
@@ -75,13 +80,23 @@ export default function Booking() {
               {docsIn(dept).map((d) => <option key={d.name}>{docOption(d)}</option>)}
             </select>
           </label>
+          {onCall && (
+            <div className="oc" role="note">
+              <p><strong>{chosen.name}</strong> has no fixed sitting time ({chosen.when}). Book either way:</p>
+              <div className="oc-opts">
+                <a className="oc-call" href={callLink(chosen)}><PhoneIcon size={16} />Call to book</a>
+                <span className="oc-or">or</span>
+                <span className="oc-form">Send this form and <strong>we'll call you back</strong></span>
+              </div>
+            </div>
+          )}
           <label>Preferred date<input type="date" min={today()} value={date} onChange={(e) => setDate(e.target.value)} /></label>
           {msg && (
             <p className="ok" role="status" style={msg.error ? { background: '#FDEDE6', color: '#C2410C' } : undefined}>
               {msg.content}
             </p>
           )}
-          <button className="btn b-o" style={{ minHeight: 56, fontSize: 16 }}>Request Appointment →</button>
+          <AnimatedButton size="lg" type="submit">{onCall ? 'Request a Call Back' : 'Request Appointment'}</AnimatedButton>
         </form>
       </div>
     </section>

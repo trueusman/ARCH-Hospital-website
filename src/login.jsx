@@ -3,13 +3,16 @@ import { createRoot } from 'react-dom/client';
 import { Eye, Heart, Pulse } from './components/Icons.jsx';
 import './styles/login.css';
 import Loader from './components/Loader.jsx';
+import FlyButton from './components/FlyButton.jsx';
 
 function Login() {
   const [show, setShow] = useState(false);
   const [msg, setMsg] = useState('');
+  const [sent, setSent] = useState(0);
 
   const submit = (e) => {
     e.preventDefault();
+    setSent((n) => n + 1);
     setMsg('Patient accounts are not live yet. Please contact the hospital for your reports.');
   };
 
@@ -38,7 +41,7 @@ function Login() {
             <button type="button" className="link" onClick={() => setMsg('To reset your password, please visit the reception desk or contact the hospital.')}>Forgot password?</button>
           </div>
           {msg && <p className="msg" role="status">{msg}</p>}
-          <button className="btn">Log In →</button>
+          <FlyButton label="Log In" go={sent} />
           <p style={{ margin: 0, textAlign: 'center', fontSize: 14, color: 'var(--mut)' }}>
             Don't have an account? <a href="signup.html" style={{ fontWeight: 600 }}>Sign up</a>
           </p>

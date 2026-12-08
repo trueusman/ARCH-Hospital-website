@@ -40,8 +40,11 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.08;font-weight:700;letter-spac
 .live{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;padding:3px 11px 3px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.65)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.callb{display:inline-flex;align-items:center;gap:6px;background:var(--or);color:#fff;font-weight:600;padding:5px 13px;border-radius:999px;white-space:nowrap;transition:background .2s}
-.callb:hover{background:var(--or2);color:#fff}
+.callb{position:relative;display:inline-flex;align-items:center;gap:6px;background:var(--or);color:#fff;font-weight:600;padding:5px 13px;border-radius:999px;white-space:nowrap;overflow:hidden;isolation:isolate;transition:color .5s ease}
+.callb::before{content:"";position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background-image:linear-gradient(to right,#fff 0%,#FDEDE6 100%);transition:width .5s ease;z-index:-1}
+.callb:hover,.callb:focus-visible{color:var(--or)}
+.callb:hover::before,.callb:focus-visible::before{width:100%}
+@media (prefers-reduced-motion:reduce){.callb,.callb::before{transition:none}}
 @media(max-width:980px){.tsv{display:none}}
 @media(max-width:720px){.taddr{display:none}}
 header{background:rgba(244,246,252,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
@@ -49,12 +52,16 @@ header{background:rgba(244,246,252,.88);backdrop-filter:blur(12px);-webkit-backd
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-.4px}
 .logo span.m{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
 .logo em{font-style:normal;color:var(--or);font-weight:600}
-.links{display:flex;gap:28px;font-weight:500;font-size:14px}.links a{color:var(--mut)}.links a:hover{color:var(--ink)}
-.links a:first-child{color:var(--ink);font-weight:600}
+.links{position:relative;display:flex;gap:4px;font-weight:500;font-size:14px}
+.links a{position:relative;z-index:1;padding:8px 14px;border-radius:999px;color:var(--mut);transition:color .25s}.links a:hover{color:var(--ink)}
+.links a.active{color:#fff;font-weight:600}.links a.active:hover{color:#fff}
+/* sliding highlight that follows the section you are reading */
+.pill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(135deg,#F0662F,var(--or));box-shadow:0 6px 16px rgba(224,80,27,.28);transition:transform .4s cubic-bezier(.65,0,.35,1),width .4s cubic-bezier(.65,0,.35,1),opacity .25s;pointer-events:none}
+.abtn.here{outline:2px solid var(--or);outline-offset:3px}
 .navr{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:14px}
 .menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
-@media(max-width:1100px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 16px;box-shadow:var(--shadow)}.links.open{display:flex}.links a{padding:13px 0;border-bottom:1px solid var(--line)}.menu{display:flex;align-items:center;justify-content:center}.navr .login{display:none}}
-@media(max-width:520px){.navr .b-o{padding:0 16px;font-size:13px}.navr .b-o span{display:none}}
+@media(max-width:1100px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 16px;box-shadow:var(--shadow)}.links.open{display:flex}.links a{padding:13px 12px;border-radius:10px;border-bottom:1px solid var(--line)}.links a.active{background:#FDEDE6;color:var(--or2);box-shadow:inset 3px 0 0 var(--or)}.links a.active:hover{color:var(--or2)}.pill{display:none}.menu{display:flex;align-items:center;justify-content:center}.navr .login{display:none}}
+@media(max-width:520px){.navr .abtn .long{display:none}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-block:56px 80px}
@@ -156,12 +163,94 @@ details p{margin:0;padding:0 20px 18px;color:var(--mut);font-size:14px;line-heig
 footer{background:var(--navy);color:#DCE5FA;padding:56px 0 28px}
 .ft{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}.ft a{color:#DCE5FA}.ft a:hover{color:#fff}
 .fc{display:flex;flex-direction:column;gap:10px}.fc b{color:#fff;font-weight:600}
-.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:#1FA855;color:#fff;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.18)}
-.wa:hover{color:#fff;background:#168A45}
-@media(max-width:520px){.wa span{display:none}.wa{padding:0;width:54px;justify-content:center}}
 
 /* bold key words */
 strong{font-weight:600;color:var(--ink)}
 footer strong{color:#fff}
 .ok strong{color:inherit}
 .when{font-weight:600}
+
+/* animated "Book an Appointment" button: arrow slides through, orange circle fills it */
+
+/* Log In button: glowing gradient frame around a navy inner button */
+.user-profile{display:flex;align-items:center;justify-content:center;width:118px;height:46px;padding:2px;border-radius:14px;cursor:pointer;transition:.3s ease;
+  background:linear-gradient(to bottom right,#1A3BA8 0%,rgba(26,59,168,0) 30%);background-color:rgba(26,59,168,.2)}
+.user-profile:hover,.user-profile:focus-visible{background-color:rgba(26,59,168,.7);box-shadow:0 0 10px rgba(26,59,168,.5);outline:none}
+.user-profile-inner{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border-radius:12px;background:var(--bg);color:var(--blue);font-weight:600;font-size:14px;transition:background .3s,color .3s}
+.user-profile-inner svg{width:20px;height:20px;fill:var(--blue);transition:fill .3s}
+.user-profile:hover .user-profile-inner,.user-profile:focus-visible .user-profile-inner{background:#fff;color:var(--navy)}
+/* Header Book button: filled with colour (Log In stays empty) */
+.navr .abtn{background:var(--blue);color:#fff;box-shadow:0 0 0 2px var(--blue)}
+.navr .abtn svg{fill:#fff}
+.navr .abtn:hover,.navr .abtn:focus-visible{box-shadow:0 0 0 12px transparent}
+
+
+/* doctor card call button */
+.dcall{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border-radius:999px;border:1px solid #CBD7F6;background:#fff;color:var(--blue);font-weight:600;font-size:13px;transition:background .2s,color .2s,border-color .2s}
+.dcall:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.dcall.oncall{background:var(--or);border-color:var(--or);color:#fff}
+.dcall.oncall:hover{background:var(--or2);border-color:var(--or2);color:#fff}
+
+/* booking form: On Call doctor choice */
+.oc{background:#FFF6F1;border:1px solid #F8CDB9;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.oc p{margin:0;font-size:14px;color:var(--ink)}
+.oc-opts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.oc-call{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--or);color:#fff;font-weight:600;font-size:14px}
+.oc-call:hover{background:var(--or2);color:#fff}
+.oc-or{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.oc-form{font-size:13.5px;color:var(--mut)}
+
+/* ===== phones: shorter sections + Show more ===== */
+.more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;margin-top:16px;border:1px dashed #A9BCEF;border-radius:14px;background:#fff;color:var(--blue);font:600 14px Inter,sans-serif;cursor:pointer}
+.more:hover{background:var(--soft)}
+.more svg{transition:transform .2s}
+@media(max-width:600px){
+  .sec{padding:52px 0}
+  .head{margin-bottom:24px}
+  /* services: 2 small tiles per row */
+  .grid4.svcg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .svc{padding:14px;gap:6px}
+  .svc .ic{width:38px!important;height:38px!important;border-radius:11px}
+  .svc .ic svg{width:20px;height:20px}
+  .svc b{font-size:13.5px;margin-top:2px}.svc small{font-size:12px;margin-top:-4px}
+  /* facilities: 2 photos per row */
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gal figure{padding:6px;gap:6px}
+  .gal .fi{height:118px;border-radius:10px}
+  .gal figcaption{font-size:13px;padding:0 4px 4px}
+  /* doctors: small side-by-side cards */
+  .doc{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;row-gap:8px;padding:10px;align-items:center}
+  .doc .ph{grid-row:1/4;height:118px;border-radius:12px}
+  .dcall{min-height:34px;font-size:12px;justify-content:flex-start;padding:0 12px;width:max-content}
+  .doc .ph svg{width:80px;height:auto}
+  .doc .ini{display:none}
+  .doc .tx{text-align:left;padding:0;gap:1px}
+  .doc .tx b{font-size:14px}
+  .when{justify-content:flex-start;padding:6px 8px;font-size:11.5px}
+  .tabs{margin-bottom:18px}
+  /* about: shorter photos, tighter cards */
+  .ab .im{height:220px!important;border-radius:20px}
+  .three{margin-block:28px;gap:10px}
+  .three .card{padding:16px}
+  .msg .im{height:240px}
+}
+
+/* Wave-fill button (Find a Consultant) */
+.wbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border:2px solid var(--blue);border-radius:100px;background:transparent;color:var(--blue);font:600 15px/1.2 Inter,sans-serif;overflow:hidden;isolation:isolate;cursor:pointer;white-space:nowrap;transition:color .2s ease-in,border-color .2s ease-in}
+.wbtn::before,.wbtn::after{content:"";position:absolute;left:50%;border-radius:50%;z-index:-1;transition:all .5s .1s cubic-bezier(.55,0,.1,1)}
+.wbtn::before{top:100%;width:140%;height:180%;background:rgba(26,59,168,.06);transform:translateX(-50%) scaleY(1) scaleX(1.25)}
+.wbtn::after{left:55%;top:180%;width:160%;height:190%;background:var(--blue);transform:translateX(-50%) scaleY(1) scaleX(1.45)}
+.wbtn:hover,.wbtn:focus-visible{color:#fff;border-color:var(--blue);outline:none}
+.wbtn:hover::before,.wbtn:focus-visible::before{top:-35%;background:var(--blue);transform:translateX(-50%) scaleY(1.3) scaleX(.8)}
+.wbtn:hover::after,.wbtn:focus-visible::after{top:-45%;background:var(--blue);transform:translateX(-50%) scaleY(1.3) scaleX(.8)}
+@media (prefers-reduced-motion:reduce){.wbtn::before,.wbtn::after{transition:none}}
+
+/* Floating WhatsApp button: round, stretches to show the label on hover */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;justify-content:flex-start;width:54px;height:54px;border-radius:50%;background:#1FA855;color:#fff;overflow:hidden;box-shadow:2px 2px 12px rgba(0,0,0,.2);transition:width .3s,border-radius .3s,background .3s}
+.wa .sign{display:flex;align-items:center;justify-content:center;width:100%;flex-shrink:0;transition:width .3s,padding .3s}
+.wa .sign svg{width:27px;height:27px;fill:#fff}
+.wa .text{position:absolute;right:0;width:0;opacity:0;overflow:hidden;white-space:nowrap;color:#fff;font-weight:600;font-size:16px;transition:width .3s,opacity .3s,padding .3s}
+.wa:hover,.wa:focus-visible{width:160px;border-radius:40px;background:#168A45;color:#fff}
+.wa:hover .sign,.wa:focus-visible .sign{width:32%;padding-left:12px}
+.wa:hover .text,.wa:focus-visible .text{width:68%;opacity:1;padding-right:12px}
+.wa:active{transform:translate(2px,2px)}
