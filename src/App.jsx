@@ -10,6 +10,7 @@ import Contact from './components/Contact.jsx';
 import Faq from './components/Faq.jsx';
 import Footer from './components/Footer.jsx';
 import Loader from './components/Loader.jsx';
+import ComingSoon from './components/ComingSoon.jsx';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
       <Contact />
       <Faq />
       <Footer />
+      <ComingSoon />
     </>
   );
 }

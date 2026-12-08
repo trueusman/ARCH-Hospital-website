@@ -1,0 +1,21 @@
+/* "Coming soon" popup for Log In / Sign up */
+.soon-pop{border:0;padding:0;background:transparent;max-width:min(440px,calc(100vw - 32px));width:100%;overflow:visible}
+.soon-pop::backdrop{background:rgba(14,36,113,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.soon-pop[open]{animation:soon-in .35s cubic-bezier(.2,.9,.3,1.2)}
+.soon-pop[open]::backdrop{animation:soon-fade .3s ease}
+@keyframes soon-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes soon-fade{from{opacity:0}to{opacity:1}}
+.soon-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 28px 28px;border-radius:24px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 24px 60px rgba(15,27,61,.25);font-family:Inter,system-ui,sans-serif}
+.soon-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:var(--blue);font-size:22px;line-height:1;cursor:pointer}
+.soon-x:hover{background:var(--line)}
+.soon-ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--blue)}
+.soon-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#FDEDE6;color:var(--or);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.soon-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--or);animation:soon-blink 1.4s ease-in-out infinite}
+@keyframes soon-blink{50%{opacity:.3}}
+.soon-box h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.4px}
+.soon-box p{margin:0;color:var(--mut);font-size:15px;line-height:1.6}
+.soon-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;width:100%}
+.soon-btn,.soon-ok{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:100px;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.soon-btn{background:var(--blue);color:#fff;border:0}.soon-btn:hover{background:var(--navy);color:#fff}
+.soon-ok{background:transparent;color:var(--blue);border:2px solid var(--blue)}.soon-ok:hover{background:var(--soft)}
+@media (prefers-reduced-motion:reduce){.soon-pop[open],.soon-pop[open]::backdrop,.soon-tag::before{animation:none}}

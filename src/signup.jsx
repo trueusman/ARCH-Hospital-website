@@ -30,9 +30,8 @@ function Signup() {
     e.preventDefault();
     const err = check();
     if (err) { setMsg({ error: true, text: err }); return; }
-    setSent((n) => n + 1);
     setMsg({
-      text: `Thank you, ${f.name.trim()}. Patient accounts are not live yet. Please contact the hospital for your reports.`,
+      text: `Thank you, ${f.name.trim()}! Online sign up is coming soon. For your reports, please contact the hospital.`,
     });
   };
 

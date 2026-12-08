@@ -58,26 +58,33 @@ export default function Header() {
 
   return (
     <>
+      {/* Top strip: one line that slides right-to-left on a loop. It is drawn twice and moved by half its
+          width so it never shows a gap; hover or keyboard focus pauses it, and it stays still for people
+          who turn motion off. The second copy is hidden from screen readers and can't be tabbed into. */}
       <div className="top">
-        <div className="wrap">
-          <div className="tl">
-            <span className="live"><i className="dot" aria-hidden="true" />Open 24/7</span>
-            <span className="tsv">
+        <div className="ticker">
+          {[0, 1].map((copy) => (
+            <div className="tk-set" key={copy} aria-hidden={copy ? true : undefined}>
+              <span className="live"><i className="dot" aria-hidden="true" />Open 24/7</span>
+              <i className="sep" aria-hidden="true" />
               <span className="ti"><svg {...ico}><path d="M12 5v14M5 12h14" /></svg>Urgent Care</span>
+              <i className="sep" aria-hidden="true" />
               <span className="ti"><svg {...ico}><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)" /><path d="m8.5 8.5 7 7" /></svg>Pharmacy</span>
+              <i className="sep" aria-hidden="true" />
               <span className="ti"><svg {...ico}><path d="M3 7h11v10H3ZM14 10h4l3 3v4h-7M8.5 9.5v5M6 12h5" /><circle cx="7" cy="18" r="1.6" /><circle cx="17" cy="18" r="1.6" /></svg>Ambulance</span>
-            </span>
-          </div>
-          <div className="tr">
-            <a href="#contact" className="ti taddr">
-              <svg {...ico}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-              Plot 61/1, Shahrah-e-Faisal, Karachi
-            </a>
-            <a href={PHONE ? 'tel:' + PHONE.replace(/\s/g, '') : '#contact'} className="callb">
-              <svg {...ico} stroke="currentColor"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
-              Call us
-            </a>
-          </div>
+              <i className="sep" aria-hidden="true" />
+              <a href="#contact" className="ti taddr" tabIndex={copy ? -1 : undefined}>
+                <svg {...ico}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                Plot 61/1, Shahrah-e-Faisal, Karachi
+              </a>
+              <i className="sep" aria-hidden="true" />
+              <a href={PHONE ? 'tel:' + PHONE.replace(/\s/g, '') : '#contact'} className="callb" tabIndex={copy ? -1 : undefined}>
+                <svg {...ico} stroke="currentColor"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
+                Call us
+              </a>
+              <i className="sep" aria-hidden="true" />
+            </div>
+          ))}
         </div>
       </div>
       <header>
