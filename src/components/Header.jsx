@@ -92,13 +92,14 @@ export default function Header() {
             aria-label="Main"
             onClick={(e) => {
               const a = e.target.closest('a');
-              if (a) { setOpen(false); setActive(a.getAttribute('href').slice(1)); }
+              if (a) { setOpen(false); const href = a.getAttribute('href'); if (href.startsWith('#')) setActive(href.slice(1)); }
             }}
           >
             <span className="pill" aria-hidden="true" style={{ transform: `translateX(${pill.left}px)`, width: pill.width, opacity: pill.show ? 1 : 0 }} />
             {LINKS.map(([id, label]) => (
               <a key={id} href={'#' + id} className={active === id ? 'active' : undefined} aria-current={active === id ? 'location' : undefined}>{label}</a>
             ))}
+            <a href="login.html" className="mlogin">Log In</a>
           </nav>
           <div className="navr">
             <a href="login.html" className="login user-profile" aria-label="Patient log in">
@@ -106,7 +107,7 @@ export default function Header() {
                 <svg aria-hidden="true" viewBox="0 0 24 24">
                   <path d="m15.626 11.769a6 6 0 1 0 -7.252 0 9.008 9.008 0 0 0 -5.374 8.231 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 9.008 9.008 0 0 0 -5.374-8.231zm-7.626-4.769a4 4 0 1 1 4 4 4 4 0 0 1 -4-4zm10 14h-12a1 1 0 0 1 -1-1 7 7 0 0 1 14 0 1 1 0 0 1 -1 1z" />
                 </svg>
-                Log In
+                <span className="lbl">Log In</span>
               </span>
             </a>
             <AnimatedButton href="#book" size="sm" className={active === 'book' ? 'here' : ''}>Book<span className="long"> an Appointment</span></AnimatedButton>

@@ -52,6 +52,7 @@ header{background:rgba(244,246,252,.88);backdrop-filter:blur(12px);-webkit-backd
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-.4px}
 .logo span.m{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
 .logo em{font-style:normal;color:var(--or);font-weight:600}
+.links a.mlogin{display:none}
 .links{position:relative;display:flex;gap:4px;font-weight:500;font-size:14px}
 .links a{position:relative;z-index:1;padding:8px 14px;border-radius:999px;color:var(--mut);transition:color .25s}.links a:hover{color:var(--ink)}
 .links a.active{color:#fff;font-weight:600}.links a.active:hover{color:#fff}
@@ -60,7 +61,7 @@ header{background:rgba(244,246,252,.88);backdrop-filter:blur(12px);-webkit-backd
 .abtn.here{outline:2px solid var(--or);outline-offset:3px}
 .navr{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:14px}
 .menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
-@media(max-width:1100px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 16px;box-shadow:var(--shadow)}.links.open{display:flex}.links a{padding:13px 12px;border-radius:10px;border-bottom:1px solid var(--line)}.links a.active{background:#FDEDE6;color:var(--or2);box-shadow:inset 3px 0 0 var(--or)}.links a.active:hover{color:var(--or2)}.pill{display:none}.menu{display:flex;align-items:center;justify-content:center}.navr .login{display:none}}
+@media(max-width:1100px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 24px 16px;box-shadow:var(--shadow)}.links.open{display:flex}.links a{padding:13px 12px;border-radius:10px;border-bottom:1px solid var(--line)}.links a.active{background:#FDEDE6;color:var(--or2);box-shadow:inset 3px 0 0 var(--or)}.links a.active:hover{color:var(--or2)}.pill{display:none}.menu{display:flex;align-items:center;justify-content:center}.links a.mlogin{display:flex;align-items:center;gap:8px;margin-top:10px;justify-content:center;border:2px solid var(--blue);border-radius:12px;color:var(--blue);font-weight:600}.links a.mlogin:hover{background:var(--blue);color:#fff}}
 @media(max-width:520px){.navr .abtn .long{display:none}}
 
 /* hero */
@@ -254,3 +255,9 @@ footer strong{color:#fff}
 .wa:hover .sign,.wa:focus-visible .sign{width:32%;padding-left:12px}
 .wa:hover .text,.wa:focus-visible .text{width:68%;opacity:1;padding-right:12px}
 .wa:active{transform:translate(2px,2px)}
+
+/* Log In stays visible on tablets and phones; icon only on small screens */
+@media(max-width:600px){.navr .user-profile{width:46px;border-radius:50%}.navr .user-profile-inner{border-radius:50%;gap:0}.navr .user-profile .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:600px){.navr{gap:8px}.navr .login,.navr .abtn,.menu{flex-shrink:0}.navr .abtn-sm{padding:9px 16px}.navr .abtn-sm svg{display:none}.navr .abtn-sm .text{transform:none}}
+@media(max-width:600px){header .wrap{padding-inline:16px}.logo{font-size:18px;gap:8px}.logo span.m{width:32px;height:32px}}
+@media(max-width:400px){.logo em{display:none}}
