@@ -9,10 +9,12 @@ import Message from './components/Message.jsx';
 import Contact from './components/Contact.jsx';
 import Faq from './components/Faq.jsx';
 import Footer from './components/Footer.jsx';
+import Loader from './components/Loader.jsx';
 
 export default function App() {
   return (
     <>
+      <Loader />
       <Header />
       <Hero />
       <About />

@@ -2,6 +2,7 @@ import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Eye, Heart, Pulse } from './components/Icons.jsx';
 import './styles/login.css';
+import Loader from './components/Loader.jsx';
 
 const errorStyle = { background: '#FDEDE6', color: '#C2410C' };
 
@@ -34,6 +35,7 @@ function Signup() {
 
   return (
     <>
+      <Loader />
       <header>
         <div className="wrap">
           <a href="index.html" className="logo"><span className="m"><Pulse /></span>ARCH <em>Hospital</em></a>

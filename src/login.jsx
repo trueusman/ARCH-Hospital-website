@@ -2,6 +2,7 @@ import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Eye, Heart, Pulse } from './components/Icons.jsx';
 import './styles/login.css';
+import Loader from './components/Loader.jsx';
 
 function Login() {
   const [show, setShow] = useState(false);
@@ -14,6 +15,7 @@ function Login() {
 
   return (
     <>
+      <Loader />
       <header>
         <div className="wrap">
           <a href="index.html" className="logo"><span className="m"><Pulse /></span>ARCH <em>Hospital</em></a>
