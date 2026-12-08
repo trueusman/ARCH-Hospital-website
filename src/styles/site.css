@@ -257,7 +257,8 @@ footer strong{color:#fff}
 .wa:active{transform:translate(2px,2px)}
 
 /* Log In stays visible on tablets and phones; icon only on small screens */
-@media(max-width:600px){.navr .user-profile{width:46px;border-radius:50%}.navr .user-profile-inner{border-radius:50%;gap:0}.navr .user-profile .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:600px){.navr .user-profile{width:auto;height:42px;border-radius:12px}.navr .user-profile-inner{padding:0 12px;gap:6px;border-radius:10px;font-size:13px}.navr .user-profile-inner svg{width:16px;height:16px}.navr .abtn-sm{padding:9px 14px;font-size:13px}}
+@media(max-width:360px){.navr .abtn{display:none}}
 @media(max-width:600px){.navr{gap:8px}.navr .login,.navr .abtn,.menu{flex-shrink:0}.navr .abtn-sm{padding:9px 16px}.navr .abtn-sm svg{display:none}.navr .abtn-sm .text{transform:none}}
 @media(max-width:600px){header .wrap{padding-inline:16px}.logo{font-size:18px;gap:8px}.logo span.m{width:32px;height:32px}}
 @media(max-width:400px){.logo em{display:none}}
