@@ -1,0 +1,29 @@
+import Header from './components/Header.jsx';
+import Hero from './components/Hero.jsx';
+import About from './components/About.jsx';
+import Services from './components/Services.jsx';
+import Doctors from './components/Doctors.jsx';
+import Facilities from './components/Facilities.jsx';
+import Booking from './components/Booking.jsx';
+import Message from './components/Message.jsx';
+import Contact from './components/Contact.jsx';
+import Faq from './components/Faq.jsx';
+import Footer from './components/Footer.jsx';
+
+export default function App() {
+  return (
+    <>
+      <Header />
+      <Hero />
+      <About />
+      <Services />
+      <Doctors />
+      <Facilities />
+      <Booking />
+      <Message />
+      <Contact />
+      <Faq />
+      <Footer />
+    </>
+  );
+}
