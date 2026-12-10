@@ -1,3 +1,4 @@
+import Lottie from './Lottie.jsx';
 import { useState } from 'react';
 import { gallery } from '../data.js';
 import ShowMore, { useMobile } from './ShowMore.jsx';
@@ -17,7 +18,10 @@ export default function Facilities() {
             <p className="eb">● Inside ARCH</p>
             <h2>A Look at<br />Our Facilities</h2>
           </div>
-          <p className="note">Modern &amp;<br />well-equipped</p>
+          <div className="head-r">
+            <Lottie src="lottie/facilities.json" poster="lottie/facilities.webp" className="lt-bed" />
+            <p className="note">Modern &amp;<br />well-equipped</p>
+          </div>
         </div>
         <div className="gal">
           {shown.map(([file, title]) => (

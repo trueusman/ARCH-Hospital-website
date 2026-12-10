@@ -13,7 +13,10 @@ const SECTIONS = ['home', 'about', 'services', 'doctors', 'facilities', 'book', 
 // which section is on screen right now
 function useActiveSection() {
   const [active, setActive] = useState('home');
+  const lock = useRef(null); // while a menu click is smooth-scrolling, hold the highlight on its target
+
   useEffect(() => {
+    let idle;
     const check = () => {
       const line = window.innerHeight * 0.35; // a section counts once its top passes 35% down the screen
       let cur = 'home', best = -Infinity;
@@ -31,12 +34,35 @@ function useActiveSection() {
       }
       setActive(cur);
     };
+    const onScroll = () => {
+      if (lock.current) {
+        // wait until the smooth scroll has come to rest, then hand back to normal tracking
+        clearTimeout(idle);
+        idle = setTimeout(() => { lock.current = null; check(); }, 250);
+        return;
+      }
+      check();
+    };
     check();
-    window.addEventListener('scroll', check, { passive: true });
+    // browsers that report when a scroll has finished let go right away
+    const onEnd = () => { if (lock.current) { clearTimeout(idle); lock.current = null; check(); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scrollend', onEnd);
     window.addEventListener('resize', check);
-    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+    return () => {
+      clearTimeout(idle);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scrollend', onEnd);
+      window.removeEventListener('resize', check);
+    };
   }, []);
-  return [active, setActive];
+
+  const goTo = (id) => {
+    lock.current = id;
+    setActive(id);
+    setTimeout(() => { if (lock.current === id) lock.current = null; }, 4000); // safety: never stay locked
+  };
+  return [active, goTo];
 }
 
 export default function Header() {
@@ -49,7 +75,7 @@ export default function Header() {
   useLayoutEffect(() => {
     const place = () => {
       const link = navRef.current?.querySelector(`a[href="#${active}"]`);
-      setPill(link ? { left: link.offsetLeft, width: link.offsetWidth, show: true } : (p) => ({ ...p, show: false }));
+      if (link) setPill({ left: link.offsetLeft, width: link.offsetWidth, show: true }); // no link (e.g. booking form): the pill stays put
     };
     place();
     window.addEventListener('resize', place);

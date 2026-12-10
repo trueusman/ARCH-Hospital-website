@@ -1,3 +1,4 @@
+import { DocPic } from './DocArt.jsx';
 import { useEffect, useState } from 'react';
 import { docs, depts } from '../data.js';
 import { Clock } from './Icons.jsx';
@@ -7,14 +8,6 @@ const callLabel = () => 'Call to book';
 
 const perPage = () => (window.innerWidth <= 600 ? 3 : 4);
 
-const DocSvg = () => (
-  <svg width="150" height="175" viewBox="0 0 150 180" aria-hidden="true">
-    <circle cx="75" cy="60" r="34" fill="#A9BCEF" />
-    <path d="M10 180c4-50 30-80 65-80s61 30 65 80Z" fill="#fff" />
-    <path d="M58 104c0 30 6 46 17 52s17-22 17-52" fill="none" stroke="#1A3BA8" strokeWidth="3.5" strokeLinecap="round" />
-    <circle cx="75" cy="157" r="6" fill="#E0501B" />
-  </svg>
-);
 
 export default function Doctors() {
   const [dept, setDept] = useState('All');
@@ -73,7 +66,7 @@ export default function Doctors() {
           {shown.map((d) => (
             <div className="card doc" key={d.name + d.dept}>
               <div className="ph" role="img" aria-label={'Illustration for ' + d.name}>
-                <DocSvg />
+                <DocPic d={d} i={docs.indexOf(d)} />
                 <span className="ini">{d.ini}</span>
               </div>
               <div className="tx">

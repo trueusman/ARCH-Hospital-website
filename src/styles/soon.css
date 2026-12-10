@@ -19,3 +19,4 @@
 .soon-btn{background:var(--blue);color:#fff;border:0}.soon-btn:hover{background:var(--navy);color:#fff}
 .soon-ok{background:transparent;color:var(--blue);border:2px solid var(--blue)}.soon-ok:hover{background:var(--soft)}
 @media (prefers-reduced-motion:reduce){.soon-pop[open],.soon-pop[open]::backdrop,.soon-tag::before{animation:none}}
+.soon-art{width:150px;margin:-6px 0 -4px}

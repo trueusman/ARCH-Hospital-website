@@ -1,3 +1,4 @@
+import Lottie from './Lottie.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Heart } from './Icons.jsx';
 import '../styles/soon.css';
@@ -35,7 +36,7 @@ export default function ComingSoon() {
     >
       <div className="soon-box">
         <button type="button" className="soon-x" aria-label="Close" onClick={close}>×</button>
-        <span className="soon-ic"><Heart size={30} width={1.8} /></span>
+        <Lottie src="lottie/doctor.json" poster="lottie/doctor.webp" className="soon-art" fallback={<span className="soon-ic"><Heart size={30} width={1.8} /></span>} />
         <span className="soon-tag">Coming soon</span>
         <h2 id="soon-title">{kind === 'signup' ? 'Patient sign up' : 'Patient login'} is on its way</h2>
         <p>

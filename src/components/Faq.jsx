@@ -1,3 +1,4 @@
+import FaqScene from './FaqScene.jsx';
 import { useState } from 'react';
 import { faq } from '../data.js';
 
@@ -24,6 +25,7 @@ export default function Faq() {
             </svg>
           </label>
           <p className="note" style={{ marginTop: 18 }}>We’re here<br />to help!</p>
+          <FaqScene />
         </div>
         <div>
           {list.map(([ques, ans], i) => (

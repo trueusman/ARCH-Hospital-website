@@ -1,7 +1,10 @@
 import AnimatedButton from './AnimatedButton.jsx';
 import { Heart, Shield } from './Icons.jsx';
+import CountUp from './CountUp.jsx';
+import { DocPic } from './DocArt.jsx';
+import { docs } from '../data.js';
 
-const trustSvg = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: '#1A3BA8', strokeWidth: 1.8, strokeLinecap: 'round', 'aria-hidden': true };
+const trustSvg = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', 'aria-hidden': true };
 
 export default function Hero() {
   return (
@@ -16,29 +19,29 @@ export default function Hero() {
           <AnimatedButton href="#book">Book an Appointment</AnimatedButton>
           <a href="#doctors" className="wbtn">Find a Consultant</a>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div className="avs">
-            <span style={{ background: '#CBD7F6', color: 'var(--blue)' }}>SN</span>
-            <span style={{ background: '#A9BCEF', color: 'var(--navy)' }}>AB</span>
-            <span style={{ background: '#7F98E3', color: '#fff' }}>KS</span>
+        <div className="hstats">
+          <div className="hs hs-docs">
+            <div className="avs" aria-hidden="true">
+              {docs.slice(0, 3).map((d, i) => <span className="dav" key={d.name} title={d.name}><DocPic d={d} i={i} face /></span>)}
+              <span className="more">+{docs.length - 3}</span>
+            </div>
+            <div><b><CountUp to={docs.length} /></b><small>Consultants</small></div>
           </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 22 }}>29</div>
-            <div style={{ fontSize: 14, color: 'var(--mut)' }}>Consultants · 17 specialties</div>
-          </div>
+          <div className="hs"><b><CountUp to={17} /></b><small>Specialties</small></div>
+          <div className="hs"><b><CountUp to={24} ms={1100} />/7</b><small>Urgent care</small></div>
         </div>
-        <div className="trust">
-          <div>
-            <svg {...trustSvg}><circle cx="9" cy="8" r="3.5" /><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c1.6.7 2.6 2.6 3 5.5" /></svg>
+        <ul className="trust">
+          <li>
+            <span className="ti"><svg {...trustSvg}><circle cx="9" cy="8" r="3.5" /><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c1.6.7 2.6 2.6 3 5.5" /></svg></span>
             Expert Doctors
-          </div>
-          <div>
-            <svg {...trustSvg}><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M12 7v6M9 10h6M9 21v-4h6v4" /></svg>
+          </li>
+          <li>
+            <span className="ti"><svg {...trustSvg}><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M12 7v6M9 10h6M9 21v-4h6v4" /></svg></span>
             Modern Facilities
-          </div>
-          <div><Shield size={24} width={1.8} />Safe &amp; Reliable</div>
-          <div><Heart size={24} width={1.8} />Patient First</div>
-        </div>
+          </li>
+          <li><span className="ti"><Shield size={24} width={1.8} /></span>Safe &amp; Reliable</li>
+          <li><span className="ti"><Heart size={24} width={1.8} /></span>Patient First</li>
+        </ul>
         <p className="note" style={{ fontSize: 30 }}>Quality Care,<br />Always</p>
       </div>
 

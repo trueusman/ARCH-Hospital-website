@@ -11,8 +11,10 @@ import Faq from './components/Faq.jsx';
 import Footer from './components/Footer.jsx';
 import Loader from './components/Loader.jsx';
 import ComingSoon from './components/ComingSoon.jsx';
+import useNotes from './components/useNotes.js';
 
 export default function App() {
+  useNotes();
   return (
     <>
       <Loader />

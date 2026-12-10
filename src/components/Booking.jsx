@@ -1,3 +1,4 @@
+import BookScene from './BookScene.jsx';
 import { useState } from 'react';
 import { docs, depts } from '../data.js';
 import { WHATSAPP } from '../config.js';
@@ -62,6 +63,7 @@ export default function Booking() {
             <div><span>2</span>Pick a date</div>
             <div><span>3</span>We call you to confirm</div>
           </div>
+          <BookScene />
         </div>
 
         <form className="card" noValidate onSubmit={submit}>
